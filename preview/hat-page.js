@@ -24,6 +24,11 @@
   const shareBtn = document.getElementById('shareBtn');
   const avatarBtn = document.getElementById('avatarBtn');
   const albumInput = document.getElementById('albumInput');
+  const hatZoomBar = document.getElementById('hatZoomBar');
+  const hatZoomOutBtn = document.getElementById('hatZoomOutBtn');
+  const hatZoomInBtn = document.getElementById('hatZoomInBtn');
+  const hatZoomPct = document.getElementById('hatZoomPct');
+  const hatZoomResetBtn = document.getElementById('hatZoomResetBtn');
 
   let ctx = null;
   let dpr = 1;
@@ -45,6 +50,11 @@
   let albumImg = null;
   let albumSrc = '';
   let unlocked = false;
+  // 相机：世界(640×900) → 虚部舞台坐标；view 再负责虚部 → CSS 像素。
+  let zoom = 1, panX = 0, panY = 0;
+  const ZOOM_MIN = 0.8, ZOOM_MAX = 4, ZAX = 320, ZAY = 578;
+  const pointers = new Map();
+  let pinching = false, pinchStart = null, panning = false, panLast = null;
   const photoImgs = {};
   const hatImgs = {};
 
@@ -233,6 +243,47 @@
     view = { s: s, ox: (rect.width - VW * s) / 2, oy: (rect.height - VH * s) / 2 };
   }
 
+  function stagePoint(e) {
+    return { x: (e.clientX - rect.left - view.ox) / view.s, y: (e.clientY - rect.top - view.oy) / view.s };
+  }
+  function worldToStage(x, y) {
+    return { x: ZAX + (x - ZAX) * zoom + panX, y: ZAY + (y - ZAY) * zoom + panY };
+  }
+  function clampCamera() {
+    if (zoom <= 1.0001) { panX = 0; panY = 0; return; }
+    const mx = ZAX * (zoom - 1), myMax = ZAY * (zoom - 1), myMin = -(900 - ZAY) * (zoom - 1);
+    panX = clamp(panX, -mx, mx);
+    panY = clamp(panY, myMin, myMax);
+  }
+  function syncZoom() {
+    if (!hatZoomPct) return;
+    hatZoomPct.textContent = Math.round(zoom * 100) + '%';
+    if (hatZoomOutBtn) hatZoomOutBtn.classList.toggle('off', zoom <= ZOOM_MIN + 0.001);
+    if (hatZoomInBtn) hatZoomInBtn.classList.toggle('off', zoom >= ZOOM_MAX - 0.001);
+    if (hatZoomResetBtn) hatZoomResetBtn.classList.toggle('off', Math.abs(zoom - 1) < 0.01 && !panX && !panY);
+  }
+  function zoomAt(next, fx, fy) {
+    next = clamp(next, ZOOM_MIN, ZOOM_MAX);
+    const wx = ZAX + (fx - ZAX - panX) / zoom;
+    const wy = ZAY + (fy - ZAY - panY) / zoom;
+    zoom = next;
+    panX = fx - ZAX - (wx - ZAX) * zoom;
+    panY = fy - ZAY - (wy - ZAY) * zoom;
+    clampCamera(); syncZoom(); draw();
+  }
+  function zoomStep(dir) {
+    let next;
+    if (dir > 0) next = zoom < 1 ? 1 : Math.min(ZOOM_MAX, zoom + 0.5);
+    else next = zoom <= 1 ? ZOOM_MIN : Math.max(1, zoom - 0.5);
+    const fx = (rect.width / 2 - view.ox) / view.s, fy = (rect.height / 2 - view.oy) / view.s;
+    zoomAt(next, fx, fy);
+    Sound.tap();
+  }
+  function resetZoom() {
+    zoom = 1; panX = 0; panY = 0;
+    syncZoom(); draw();
+  }
+
   function draw() {
     if (!ctx || !ready) return;
     const c = ctx;
@@ -244,6 +295,10 @@
     c.save();
     c.translate(view.ox, view.oy);
     c.scale(view.s, view.s);
+    // 相机：围绕照片中心 (320,578) 缩放/平移；放大后看细节，帽子仍按世界坐标挂着。
+    c.translate(ZAX + panX, ZAY + panY);
+    c.scale(zoom, zoom);
+    c.translate(-ZAX, -ZAY);
 
     c.save();
     c.shadowColor = 'rgba(70,55,25,.2)';
@@ -283,8 +338,9 @@
   function showBubble() {
     const t = target();
     const base = hatPos || target();
-    const x = view.ox + clamp(base.x + t.w * 0.3, 40, 588) * view.s;
-    const y = view.oy + (base.y - 52) * view.s;
+    const sp = worldToStage(clamp(base.x + t.w * 0.3, 40, 588), base.y - 52);
+    const x = view.ox + sp.x * view.s;
+    const y = view.oy + sp.y * view.s;
     bubble.textContent = LAUGHS[Math.floor(Math.random() * LAUGHS.length)];
     bubble.style.left = x.toFixed(1) + 'px';
     bubble.style.top = y.toFixed(1) + 'px';
@@ -386,13 +442,30 @@
   }
 
   function toVirtual(e) {
-    return { x: (e.clientX - rect.left - view.ox) / view.s, y: (e.clientY - rect.top - view.oy) / view.s };
+    const s = stagePoint(e);
+    return { x: ZAX + (s.x - ZAX - panX) / zoom, y: ZAY + (s.y - ZAY - panY) / zoom };
   }
-
+  function beginPinch() {
+    const vals = Array.from(pointers.values()).slice(0, 2);
+    if (vals.length < 2) return;
+    if (dragging) endDrag();
+    dragging = false; panning = false; panLast = null; pinching = true;
+    const dist = Math.max(1, Math.hypot(vals[0].x - vals[1].x, vals[0].y - vals[1].y));
+    const mid = { x: (vals[0].x + vals[1].x) / 2, y: (vals[0].y + vals[1].y) / 2 };
+    pinchStart = {
+      dist: dist, zoom: zoom, mid: mid,
+      world: { x: ZAX + (mid.x - ZAX - panX) / zoom, y: ZAY + (mid.y - ZAY - panY) / zoom }
+    };
+    clearBubble();
+  }
   canvas.addEventListener('pointerdown', function (e) {
     if (!ready) return;
     e.preventDefault();
     Sound.ensure();
+    const sp = stagePoint(e);
+    pointers.set(e.pointerId, sp);
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    if (pointers.size >= 2) { beginPinch(); return; }
     const v = toVirtual(e);
     if (selectedHat && hatPos) {
       const dims = hatDims();
@@ -403,7 +476,6 @@
         dragging = true;
         grabDX = a.x - v.x;
         grabDY = a.y - v.y;
-        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         clearBubble();
         if (placed) {
           placed = false;
@@ -419,23 +491,43 @@
       dragging = true;
       grabDX = hatPos.x - v.x;
       grabDY = hatPos.y - v.y;
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       clearBubble();
       updateUI();
       draw();
+      return;
     }
+    // 空白处单指拖动：放大后平移画布看细节（不移动帽子）
+    if (zoom > 1.0001) { panning = true; panLast = sp; }
   });
   canvas.addEventListener('pointermove', function (e) {
-    if (!dragging || !selectedHat) return;
-    e.preventDefault();
-    const v = toVirtual(e);
-    hatPos = {
-      x: clamp(v.x + grabDX, 20, 620),
-      y: clamp(v.y + grabDY, 24, 885)
-    };
-    draw();
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, stagePoint(e));
+    if (pinching && pointers.size >= 2) {
+      e.preventDefault();
+      const vals = Array.from(pointers.values()).slice(0, 2);
+      const dist = Math.max(1, Math.hypot(vals[0].x - vals[1].x, vals[0].y - vals[1].y));
+      const mid = { x: (vals[0].x + vals[1].x) / 2, y: (vals[0].y + vals[1].y) / 2 };
+      zoom = clamp(pinchStart.zoom * dist / pinchStart.dist, ZOOM_MIN, ZOOM_MAX);
+      panX = mid.x - ZAX - (pinchStart.world.x - ZAX) * zoom;
+      panY = mid.y - ZAY - (pinchStart.world.y - ZAY) * zoom;
+      clampCamera(); syncZoom(); draw(); return;
+    }
+    if (dragging && selectedHat) {
+      e.preventDefault();
+      const v = toVirtual(e);
+      hatPos = {
+        x: clamp(v.x + grabDX, 20, 620),
+        y: clamp(v.y + grabDY, 24, 885)
+      };
+      draw(); return;
+    }
+    if (panning && pointers.size === 1) {
+      e.preventDefault();
+      const sp = stagePoint(e);
+      if (panLast) { panX += sp.x - panLast.x; panY += sp.y - panLast.y; }
+      panLast = sp; clampCamera(); syncZoom(); draw();
+    }
   });
-  function endDrag(e) {
+  function endDrag() {
     if (!dragging) return;
     dragging = false;
     if (!selectedHat || !hatPos) return;
@@ -467,10 +559,29 @@
     updateUI();
     draw();
   }
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
+  function finishPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pinching) {
+      if (pointers.size < 2) { pinching = false; pinchStart = null; dragging = false; panning = false; panLast = null; }
+      return;
+    }
+    if (dragging) endDrag();
+    panning = false; panLast = null;
+  }
+  canvas.addEventListener('pointerup', finishPointer);
+  canvas.addEventListener('pointercancel', finishPointer);
+  canvas.addEventListener('wheel', function (e) {
+    if (!ready) return;
+    e.preventDefault();
+    const sp = stagePoint(e);
+    zoomAt(zoom * Math.exp(-e.deltaY * 0.0015), sp.x, sp.y);
+    Sound.ensure();
+  }, { passive: false });
 
   clearBtn.addEventListener('click', clearHat);
+  if (hatZoomInBtn) hatZoomInBtn.addEventListener('click', function () { zoomStep(1); });
+  if (hatZoomOutBtn) hatZoomOutBtn.addEventListener('click', function () { zoomStep(-1); });
+  if (hatZoomResetBtn) hatZoomResetBtn.addEventListener('click', function () { resetZoom(); Sound.tap(); });
 
   if (albumInput) {
     albumInput.addEventListener('change', function () {
@@ -498,18 +609,22 @@
 
   saveBtn.addEventListener('click', function () {
     if (!ready) return;
-    canvas.toBlob(function (blob) {
-      if (!blob) { PreviewUI.toast('保存失败，再试一次'); return; }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '奶娃戴帽子.jpg';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-      PreviewUI.toast('图片已保存（在下载里）', 1900);
-    }, 'image/jpeg', 0.94);
+    // 和排成字一样：保存成图按完整 100% 画面导出，不把放大后的局部截进去。
+    if (Math.abs(zoom - 1) > 0.01 || panX || panY) resetZoom();
+    setTimeout(function () {
+      canvas.toBlob(function (blob) {
+        if (!blob) { PreviewUI.toast('保存失败，再试一次'); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '奶娃戴帽子.jpg';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        PreviewUI.toast('图片已保存（在下载里）', 1900);
+      }, 'image/jpeg', 0.94);
+    }, 150);
   });
 
   function avatarHats() {
@@ -588,6 +703,8 @@
     measure();
     ready = true;
     loading.hidden = true;
+    if (hatZoomBar) hatZoomBar.hidden = false;
+    syncZoom();
     updateUI();
     draw();
 
@@ -597,6 +714,8 @@
       resizeTimer = setTimeout(function () {
         if (!ready) return;
         measure();
+        clampCamera();
+        syncZoom();
         clearBubble();
         draw();
       }, 140);
@@ -611,6 +730,8 @@
       worn: worn.map(function (w) { return { hatId: w.hatId, x: w.x, y: w.y, tilt: w.tilt, arc: w.arc }; }),
       customActive: customActive, unlocked: unlocked,
       target: target(),
+      zoom: zoom, panX: Math.round(panX), panY: Math.round(panY), zoomMin: ZOOM_MIN, zoomMax: ZOOM_MAX,
+      hatZoomPct: hatZoomPct ? hatZoomPct.textContent : '',
       view: view, rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
     };
   };

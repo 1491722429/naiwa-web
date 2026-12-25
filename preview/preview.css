@@ -2,6 +2,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 [hidden] { display: none !important; }
+/* 网页版不需要假状态栏/假胶囊：去掉 21:24 和 5G 那一行，把顶部还给页面。 */
+.statusbar, .capsule { display: none !important; }
 
 body {
   min-height: 100vh;
@@ -296,6 +298,13 @@ body {
 .z-btn.off, .z-reset.off { opacity: .3; }
 .z-btn:active, .z-reset:active { background: rgba(255, 255, 255, .18); }
 .z-pct { min-width: 44px; text-align: center; font-size: 12px; letter-spacing: .5px; color: #e9dfc4; }
+.hat-zoom-bar {
+  position: absolute; left: 50%; bottom: 6px; z-index: 8; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 3px 4px; border-radius: 26px;
+  background: rgba(10, 32, 28, .72); border: 1px solid rgba(214, 188, 120, .32);
+  box-shadow: 0 4px 11px rgba(0, 0, 0, .22);
+}
+.hat-zoom-bar[hidden] { display: none; }
 .bottom-bar { position: absolute; left: 22px; right: 22px; bottom: 21px; z-index: 5; display: flex; gap: 9px; }
 .bottom-bar button {
   margin: 0; padding: 0; min-height: 47px; border-radius: 24px; cursor: pointer;

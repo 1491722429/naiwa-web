@@ -91,7 +91,7 @@ async function create(canvas,config){
  setCount(config.count||DEFAULT_COUNT);
  let cy=h*.52;
  const scale=Math.min(w/7.6,Math.max(240,h*.62)/7.2);
- function fitCy(){cy=shape==='tree'?h*.52:h*.48;}
+  function fitCy(){cy=shape==='tree'?h*.46:h*.48;}
  function layout(value){
   message=value;const lines=value.split('\n').slice(0,4),unit=56,tw=4*unit,th=lines.length*unit;
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);

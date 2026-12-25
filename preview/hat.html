@@ -22,6 +22,12 @@
           <canvas id="hatStage" class="hat-canvas" aria-label="给奶娃戴帽子"></canvas>
           <button class="sound-btn dark floating" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-dark.png" alt=""></button>
           <div class="clear-btn" id="clearBtn" hidden>摘掉</div>
+          <div class="hat-zoom-bar" id="hatZoomBar" hidden>
+            <button class="z-btn" id="hatZoomOutBtn" type="button" aria-label="缩小">−</button>
+            <span class="z-pct" id="hatZoomPct">100%</span>
+            <button class="z-btn" id="hatZoomInBtn" type="button" aria-label="放大">＋</button>
+            <button class="z-reset" id="hatZoomResetBtn" type="button" aria-label="恢复默认大小">↺</button>
+          </div>
           <div class="tip big" id="tip">
             <span class="tip-main" id="tipMain">挑一顶帽子</span>
             <span class="tip-sub" id="tipSub">点一下帽子，再拖到它头上</span>

@@ -286,7 +286,8 @@
   if (window.ResizeObserver) {
     new ResizeObserver(function () {
       const r = canvas.getBoundingClientRect();
-      if (lastW && (Math.abs(r.width - lastW) > 3 || Math.abs(r.height - lastH) > 3)) {
+      // 只跟宽度变化（横竖屏）走；许愿/挂件输入法弹起只改高度，不重载丢输入。
+      if (lastW && Math.abs(r.width - lastW) > 3) {
         clearTimeout(timer);
         timer = setTimeout(function () { location.reload(); }, 320);
       }
