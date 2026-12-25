@@ -1,0 +1,4 @@
+﻿# Netlify: repo root contains index.html / preview / assets / utils / package-hat
+# (No framework build is needed; publish the repository root as-is.)
+[build]
+  publish = "."

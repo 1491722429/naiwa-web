@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091b19">
+<title>排成字</title>
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone dark">
+    <div class="statusbar"><span>21:24</span><span class="r">▂▄▆ 5G ▰</span></div>
+    <div class="navbar">
+      <a class="back" href="./index.html" aria-label="返回">‹</a>
+      <span class="nav-title">排成字</span>
+      <span class="capsule">··· <i></i> ◉</span>
+    </div>
+    <div class="page text">
+      <canvas id="stage" class="scene-canvas" aria-label="奶娃排字"></canvas>
+      <button class="sound-btn light floating" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-light.png" alt=""></button>
+      <div class="hint" id="hint" hidden>写句祝福 · 双指放大看细节</div>
+      <div class="zoom-bar" id="zoomBar" hidden>
+        <button class="z-btn" id="zoomOutBtn" type="button" aria-label="缩小">−</button>
+        <span class="z-pct" id="zoomPct">100%</span>
+        <button class="z-btn" id="zoomInBtn" type="button" aria-label="放大">＋</button>
+        <button class="z-reset" id="zoomResetBtn" type="button" aria-label="恢复默认大小">↺</button>
+      </div>
+      <div class="bottom-bar" id="bottomBar" hidden>
+        <button class="write-btn" id="writeBtn" type="button">写一句祝福</button>
+        <button class="save-img-btn" id="saveTextBtn" type="button">保存成图</button>
+        <button class="share-btn" id="shareBtn" type="button">分享</button>
+      </div>
+      <div class="loading" id="loading">奶娃们正在排字…</div>
+
+      <div class="editor-backdrop" id="editor" hidden>
+        <div class="editor-panel">
+          <div class="editor-title">让奶娃写什么？</div>
+          <div class="message-hint">每行最多 4 个字，回车换行，最多 4 行</div>
+          <textarea class="message-input" id="messageInput" maxlength="80" placeholder="在这里输入祝福"></textarea>
+          <div class="editor-actions">
+            <button class="cancel-btn" id="cancelBtn" type="button">取消</button>
+            <button class="apply-btn" id="applyBtn" type="button">排成字</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">写句祝福，奶娃帮你排成字</p>
+</div>
+<script>window.module = { exports: {} };</script>
+<script src="../utils/tree.js"></script>
+<script>window.__mods = { tree: window.module.exports }; window.module = { exports: {} };</script>
+<script src="../utils/wish.js"></script>
+<script>window.__mods.wish = window.module.exports;</script>
+<script src="./preview-shared.js"></script>
+<script src="./text-page.js"></script>
+<script>PreviewUI.initSoundBtn('light');</script>
+</body>
+</html>

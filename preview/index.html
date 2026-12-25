@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f0dd">
+<title>奶娃小屋</title>
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone cream">
+    <div class="statusbar"><span>21:24</span><span class="r">▂▄▆ 5G ▰</span></div>
+    <div class="navbar"><span class="nav-title">奶娃小屋</span><span class="capsule">··· <i></i> ◉</span></div>
+    <div class="page home">
+      <div class="home-top">
+        <div class="dateline">12.24 圣诞夜</div>
+        <button class="sound-btn dark" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-dark.png" alt=""></button>
+      </div>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 class="title">圣诞快乐</h1>
+          <p class="intro">今晚，奶娃陪你一起过。</p>
+        </div>
+        <img class="hero-img" src="../assets/home/santa.png" alt="">
+      </div>
+
+      <div class="rule"><span>挑一张照片，进去玩</span></div>
+
+      <div class="cards">
+        <a class="polaroid" href="./tree.html">
+          <img class="ph" src="../assets/covers/p14.jpg" alt="">
+          <span class="nm">圣诞树</span>
+          <span class="sub">转一转 · 戳一戳</span>
+        </a>
+        <a class="polaroid" href="./hat.html">
+          <img class="ph" src="../assets/covers/p16.jpg" alt="">
+          <span class="nm">戴帽子</span>
+          <span class="sub">挑图 · 挑帽 · 给它戴</span>
+        </a>
+        <a class="polaroid wide" href="./text.html">
+          <img class="ph" src="../assets/covers/p05.jpg" alt="">
+          <span class="wide-copy">
+            <span class="nm">排成字</span>
+            <span class="sub">写句祝福，奶娃排成字</span>
+            <span class="go">写一句祝福 →</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="tickets">
+        <button class="ticket daily-ticket" id="dailyTicket" type="button">
+          <span class="ticket-icon">🎁</span>
+          <span class="ticket-copy">
+            <span class="ticket-t">今日圣诞盲盒</span>
+            <span class="ticket-s" id="dailyTicketSub">抽一顶幸运帽 + 今日运势</span>
+          </span>
+          <span class="ticket-arrow">→</span>
+        </button>
+        <a class="ticket game-ticket" href="./game.html">
+          <span class="ticket-icon">🎮</span>
+          <span class="ticket-copy">
+            <span class="ticket-t">奶娃 2048</span>
+            <span class="ticket-s">滑一滑，合到 256</span>
+          </span>
+          <span class="ticket-arrow">→</span>
+        </a>
+      </div>
+
+      <a class="ticket rain-ticket solo" href="./hat-rain.html">
+        <span class="ticket-icon">🧺</span>
+        <span class="ticket-copy">
+          <span class="ticket-t">帽子雨</span>
+          <span class="ticket-s">接圣诞帽 · 前 10s 慢，之后越下越快越密 · 漏 3 顶结束</span>
+        </span>
+        <span class="ticket-arrow">→</span>
+      </a>
+
+      <div class="stampbook">
+        <div class="stamp-head">
+          <span class="stamp-title">集章本</span>
+          <span class="stamp-count" id="stampCount">0 / 4</span>
+          <span class="stamp-tip" id="stampTip">集满 4 枚解锁隐藏帽 + 隐藏奶娃</span>
+        </div>
+        <div class="stamps" id="stamps"></div>
+        <a class="hidden-link" id="hiddenLink" href="./hat.html?photo=h01&hat=hidden" hidden>去戴隐藏款星星帽 →</a>
+      </div>
+
+      <p class="foot">— 今晚的奶娃，都在这里 —</p>
+    </div>
+  </div>
+  <p class="caption">网页预览 · 与小程序使用同一套素材和逻辑</p>
+</div>
+<div class="daily-backdrop" id="dailyBackdrop" hidden>
+  <div class="daily-card" id="dailyCard">
+    <span class="daily-ribbon">今日圣诞盲盒</span>
+    <span class="daily-emoji">🎁</span>
+    <span class="daily-head">今天的幸运组合</span>
+    <div class="daily-pick">
+      <div class="pick-item">
+        <img class="pick-hat" id="dailyHat" src="" alt="">
+        <span class="pick-label">幸运帽</span>
+        <span class="pick-name" id="dailyHatName"></span>
+      </div>
+      <div class="pick-item">
+        <img class="pick-photo" id="dailyPhoto" src="" alt="">
+        <span class="pick-label">今日奶娃</span>
+        <span class="pick-name" id="dailyPhotoName"></span>
+      </div>
+    </div>
+    <div class="daily-fortune">
+      <span class="fortune-yi">宜 · <span id="dailyYi"></span></span>
+      <span class="fortune-ji">忌 · <span id="dailyJi"></span></span>
+    </div>
+    <span class="daily-note">同一天结果不变，明天再来抽新签</span>
+    <div class="daily-btns">
+      <button class="daily-close" id="dailyClose" type="button">先收着</button>
+      <button class="daily-go" id="dailyGo" type="button">去戴上 →</button>
+    </div>
+  </div>
+</div>
+<script>window.module = { exports: {} };</script>
+<script src="../utils/photos.js"></script>
+<script>window.__mods = { photos: window.module.exports }; window.module = { exports: {} };</script>
+<script src="../utils/hats.js"></script>
+<script>window.__mods.hats = window.module.exports; window.module = { exports: {} };</script>
+<script src="../utils/daily.js"></script>
+<script>window.__mods.daily = window.module.exports;</script>
+<script src="./preview-shared.js"></script>
+<script>
+(function () {
+  'use strict';
+  const HATS = window.__mods.hats, PHOTOS = window.__mods.photos, daily = window.__mods.daily;
+  const STAMP_INFO = [
+    ['home', '家', '逛逛首页'], ['tree', '树', '圣诞树'], ['text', '字', '排成字'], ['hat', '帽', '戴帽子']
+  ];
+  const stampsEl = document.getElementById('stamps');
+  function syncStamps() {
+    const list = PreviewStamps.get();
+    stampsEl.innerHTML = '';
+    STAMP_INFO.forEach(function (it) {
+      const d = document.createElement('div');
+      d.className = 'stamp' + (list.indexOf(it[0]) >= 0 ? ' done' : '');
+      d.innerHTML = '<span class="stamp-mark">' + it[1] + '</span><span class="stamp-name">' + it[2] + '</span>';
+      stampsEl.appendChild(d);
+    });
+    document.getElementById('stampCount').textContent = list.length + ' / 4';
+    const all = list.length === 4;
+    document.getElementById('stampTip').textContent = all ? '隐藏款已解锁！' : '集满 4 枚解锁隐藏帽 + 隐藏奶娃';
+    document.getElementById('hiddenLink').hidden = !all;
+  }
+  const r = PreviewStamps.add('home');
+  if (r.allNew) PreviewUI.toast('集满 4 枚！隐藏款解锁', 2200);
+  syncStamps();
+  const backdrop = document.getElementById('dailyBackdrop');
+  const ticketSub = document.getElementById('dailyTicketSub');
+  let result = null;
+  function loadDaily() {
+    const key = daily.dayKey();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('naiwa_daily') || 'null'); } catch (_) {}
+    if (saved && saved.key === key && saved.result) { result = saved.result; ticketSub.textContent = '点开看今天的签'; }
+    else { result = null; ticketSub.textContent = '抽一顶幸运帽 + 今日运势'; }
+  }
+  loadDaily();
+  function showDaily() {
+    document.getElementById('dailyHat').src = '../package-hat/assets/hats/' + result.hatId + '.png';
+    document.getElementById('dailyHatName').textContent = result.hatName;
+    document.getElementById('dailyPhoto').src = '../package-hat/assets/photos/' + result.photoId + '.jpg';
+    document.getElementById('dailyPhotoName').textContent = result.photoName;
+    document.getElementById('dailyYi').textContent = result.yi;
+    document.getElementById('dailyJi').textContent = result.ji;
+    backdrop.hidden = false;
+  }
+  document.getElementById('dailyTicket').addEventListener('click', function () {
+    PreviewSound.ensure();
+    if (!result) {
+      const key = daily.dayKey();
+      result = daily.pick(key, HATS.filter(function (h) { return !h.hidden; }), PHOTOS.filter(function (p) { return !p.hidden; }));
+      try { localStorage.setItem('naiwa_daily', JSON.stringify({ key: key, result: result })); } catch (_) {}
+      ticketSub.textContent = '点开看今天的签';
+      PreviewSound.chime();
+    } else PreviewSound.tap();
+    showDaily();
+  });
+  function closeDaily() { backdrop.hidden = true; }
+  document.getElementById('dailyClose').addEventListener('click', closeDaily);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeDaily(); });
+  document.getElementById('dailyGo').addEventListener('click', function () {
+    if (!result) return;
+    location.href = './hat.html?photo=' + encodeURIComponent(result.photoId) + '&hat=' + encodeURIComponent(result.hatId);
+  });
+})();
+</script>
+<script>PreviewUI.initSoundBtn('dark');</script>
+</body>
+</html>

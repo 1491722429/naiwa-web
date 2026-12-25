@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a1c">
+<title>帽子雨</title>
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone dark">
+    <div class="statusbar"><span>21:24</span><span class="r">▂▄▆ 5G ▰</span></div>
+    <div class="navbar">
+      <a class="back" href="./index.html" aria-label="返回">‹</a>
+      <span class="nav-title">帽子雨</span>
+      <span class="capsule">··· <i></i> ◉</span>
+    </div>
+    <div class="page rain">
+      <canvas id="rainCanvas" class="rain-canvas" aria-label="帽子雨接帽子小游戏"></canvas>
+      <button class="sound-btn light floating" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-light.png" alt=""></button>
+      <div class="rain-over" id="rainOver" hidden>
+        <div class="over-card">
+          <span class="over-emoji">🧺</span>
+          <span class="over-title">帽子接满啦！</span>
+          <span class="over-sub">漏接了 3 顶帽子，小桶有点忙</span>
+          <span class="over-score"><span id="finalScore">0</span><span class="over-unit"> 顶</span></span>
+          <span class="over-best">最好成绩 <span id="bestScore">0</span> 顶</span>
+          <div class="over-btns">
+            <button class="ob again" id="againBtn" type="button">再来一局</button>
+            <a class="ob home" href="./index.html">回首页</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">帽子雨 · 前 10 秒热身，之后越下越快越密；漏 3 顶结束；奶娃道具各 5 秒</p>
+</div>
+<script>window.module = { exports: {} };</script>
+<script src="../utils/hat-rain.js"></script>
+<script>window.__mods = { hatRain: window.module.exports };</script>
+<script src="./preview-shared.js"></script>
+<script src="./hat-rain-page.js"></script>
+<script>PreviewUI.initSoundBtn('light');</script>
+</body>
+</html>

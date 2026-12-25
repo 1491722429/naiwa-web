@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f0dd">
+<title>给奶娃戴帽子</title>
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone cream">
+    <div class="statusbar"><span>21:24</span><span class="r">▂▄▆ 5G ▰</span></div>
+    <div class="navbar">
+      <a class="back" href="./index.html" aria-label="返回">‹</a>
+      <span class="nav-title">给奶娃戴帽子</span>
+      <span class="capsule">··· <i></i> ◉</span>
+    </div>
+    <div class="page hat">
+      <div class="hat-page">
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="hatStage" class="hat-canvas" aria-label="给奶娃戴帽子"></canvas>
+          <button class="sound-btn dark floating" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-dark.png" alt=""></button>
+          <div class="clear-btn" id="clearBtn" hidden>摘掉</div>
+          <div class="tip big" id="tip">
+            <span class="tip-main" id="tipMain">挑一顶帽子</span>
+            <span class="tip-sub" id="tipSub">点一下帽子，再拖到它头上</span>
+          </div>
+          <div class="ha" id="bubble" hidden>哈哈哈</div>
+          <div class="stage-loading" id="loading">正在摆好照片和帽子…</div>
+        </div>
+        <div class="photo-strip"><div class="strip-inner" id="photoStrip"></div></div>
+        <div class="hat-strip"><div class="strip-inner" id="hatStrip"></div></div>
+        <div class="hat-actions">
+          <button class="save-btn" id="saveBtn" type="button">保存图片</button>
+          <button class="avatar-btn" id="avatarBtn" type="button">存头像</button>
+          <button class="send-btn" id="shareBtn" type="button">发给朋友</button>
+        </div>
+        <input type="file" id="albumInput" accept="image/*" hidden>
+      </div>
+    </div>
+  </div>
+  <p class="caption">选照片 → 选帽子 → 把帽子拖到奶娃头上</p>
+</div>
+<script>window.module = { exports: {} };</script>
+<script src="../utils/photos.js"></script>
+<script>window.__mods = { photos: window.module.exports }; window.module = { exports: {} };</script>
+<script src="../utils/hats.js"></script>
+<script>window.__mods.hats = window.module.exports;</script>
+<script src="./preview-shared.js"></script>
+<script src="./hat-page.js"></script>
+<script>PreviewUI.initSoundBtn('dark');</script>
+</body>
+</html>

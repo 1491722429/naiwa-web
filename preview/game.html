@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091b19">
+<title>奶娃 2048</title>
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone dark">
+    <div class="statusbar"><span>21:24</span><span class="r">▂▄▆ 5G ▰</span></div>
+    <div class="navbar">
+      <a class="back" href="./index.html" aria-label="返回">‹</a>
+      <span class="nav-title">奶娃 2048</span>
+      <span class="capsule">··· <i></i> ◉</span>
+    </div>
+    <div class="page game">
+      <div class="game-inner">
+        <button class="sound-btn light floating" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-light.png" alt=""></button>
+        <div class="ghead">
+          <h1 class="gtitle">奶娃 2048</h1>
+          <p class="gtip">滑一滑 / 方向键，把奶娃合到 256</p>
+        </div>
+        <div class="scores">
+          <div class="score-box"><span class="score-label">本局</span><span class="score-num" id="scoreNum">0</span></div>
+          <div class="score-box"><span class="score-label">最好</span><span class="score-num" id="bestNum">0</span></div>
+        </div>
+        <div class="board" id="board">
+          <div class="overlay" id="overlay" hidden>
+            <div class="over-card">
+              <span class="over-emoji" id="overEmoji">🎉</span>
+              <span class="over-title" id="overTitle">合到 256 奶娃王！</span>
+              <span class="over-sub" id="overSub"></span>
+              <div class="over-btns">
+                <button class="ob keep" id="keepBtn" type="button">继续冲</button>
+                <button class="ob again" id="overAgainBtn" type="button">再来一局</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pad">
+          <div class="pad-row"><button class="dir" data-dir="0" type="button" aria-label="向上">↑</button></div>
+          <div class="pad-row">
+            <button class="dir" data-dir="3" type="button" aria-label="向左">←</button>
+            <button class="dir" data-dir="2" type="button" aria-label="向下">↓</button>
+            <button class="dir" data-dir="1" type="button" aria-label="向右">→</button>
+          </div>
+        </div>
+        <div class="gactions">
+          <button class="again-btn" id="againBtn" type="button">重开一局</button>
+          <a class="home-btn" href="./index.html">回首页</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">奶娃 2048 · 网页预览</p>
+</div>
+<script>window.module = { exports: {} };</script>
+<script src="../utils/game2048.js"></script>
+<script>window.__mods = { game2048: window.module.exports };</script>
+<script src="./preview-shared.js"></script>
+<script src="./game-page.js"></script>
+<script>PreviewUI.initSoundBtn('light');</script>
+</body>
+</html>

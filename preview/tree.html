@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091b19">
+<title>奶娃圣诞树</title>
+<link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone dark">
+    <div class="statusbar"><span>21:24</span><span class="r">▂▄▆ 5G ▰</span></div>
+    <div class="navbar">
+      <a class="back" href="./index.html" aria-label="返回">‹</a>
+      <span class="nav-title">奶娃圣诞树</span>
+      <span class="capsule">··· <i></i> ◉</span>
+    </div>
+    <div class="page scene tree">
+      <canvas id="stage" class="scene-canvas" aria-label="奶娃圣诞树"></canvas>
+      <button class="sound-btn light floating" id="soundBtn" type="button" aria-label="关闭声音"><img src="../assets/icons/sound-on-light.png" alt=""></button>
+      <div class="hint" id="hint" hidden>转一转 · 戳奶娃 · 点星星许愿</div>
+      <div class="wish-line" id="wishLine" hidden><span class="wish-star">✦</span><span class="wish-text" id="wishText"></span></div>
+      <div class="frog-picker" id="frogPicker" hidden aria-label="选择树上奶娃的图片"></div>
+      <button class="wave-btn" id="waveBtn" type="button" hidden>〰 人浪</button>
+      <button class="share-tree-btn" id="shareTreeBtn" type="button" hidden>分享我的树</button>
+      <div class="counter" id="counter" hidden>
+        <button class="step-btn" id="minusBtn" type="button" aria-label="少几只奶娃">−</button>
+        <span class="counter-num"><span id="countNum">88</span><span class="counter-unit">只</span></span>
+        <button class="step-btn" id="plusBtn" type="button" aria-label="多几只奶娃">＋</button>
+      </div>
+      <div class="loading" id="loading">正在把奶娃挂上去…</div>
+    </div>
+  </div>
+  <p class="caption">转一转 · 戳奶娃听“冰冰冰” · 点星星许愿 · 下面换一张图</p>
+</div>
+<div class="orn-backdrop" id="ornModal" hidden>
+  <div class="orn-card">
+    <span class="orn-star">✦</span>
+    <span class="orn-title">给这只奶娃挂个挂件</span>
+    <span class="orn-sub">选一张照片做成小拍立得，或者写一句愿望</span>
+    <div class="orn-photos" id="ornPhotos"></div>
+    <div class="orn-divider"><span>或者写个愿望</span></div>
+    <input class="orn-input" id="ornInput" maxlength="12" placeholder="一句短愿望，最多 12 字" autocomplete="off">
+    <div class="orn-btns">
+      <button class="orn-cancel" id="ornCancelBtn" type="button">先不挂</button>
+      <button class="orn-save" id="ornSaveBtn" type="button">挂上愿望</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="ornFile" accept="image/*" hidden>
+<div class="wish-backdrop" id="wishModal" hidden>
+  <div class="wish-card">
+    <span class="wish-card-star">✦</span>
+    <span class="wish-title">对树顶的星星许个愿</span>
+    <span class="wish-sub">写一句话，挂在今年的圣诞树上</span>
+    <input class="wish-input" id="wishInput" maxlength="24" placeholder="比如：愿我们都平平安安" autocomplete="off">
+    <span class="wish-count" id="wishCount">0 / 24</span>
+    <div class="wish-btns">
+      <button class="wish-clear" id="wishClearBtn" type="button" hidden>擦掉</button>
+      <button class="wish-cancel" id="wishCancelBtn" type="button">先不写</button>
+      <button class="wish-save" id="wishSaveBtn" type="button">挂上星星</button>
+    </div>
+  </div>
+</div>
+<script>window.module = { exports: {} };</script>
+<script src="../utils/tree.js"></script>
+<script>window.__mods = { tree: window.module.exports }; window.module = { exports: {} };</script>
+<script src="../utils/frog-styles.js"></script>
+<script>window.__mods.frogStyles = window.module.exports;</script>
+<script src="./preview-shared.js"></script>
+<script>window.SCENE_CONFIG = { shape: 'tree' };</script>
+<script src="./scene-page.js"></script>
+<script>PreviewUI.initSoundBtn('light');</script>
+</body>
+</html>
