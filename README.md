@@ -1,5 +1,10 @@
 ﻿# 奶娃小屋 · 网页版（发给微信好友直接玩）— v2
 
+> **已发布（GitHub Pages）：<https://1491722429.github.io/naiwa-web/>** （也可直接发 `/preview/`）
+> 源码仓库：<https://github.com/1491722429/naiwa-web>
+
+最新体验修复：网页版已去掉顶部假 21:24 / 5G 状态栏与假胶囊；树上移；帽子页支持 80%–400% 缩放/平移/双指捏合；排成字输入时不再被输入法弹起引起的 resize 重载关掉。
+
 > 这版补了根目录 `index.html`：打开站点根地址也会自动跳到 `/preview/`，并且带 `netlify.toml`（publish = "."）。
 > 如果网站根地址之前显示 Netlify 的 "Page not found"，先试 `你的域名/preview/`；想根地址直接能开，就用这一版。
 
